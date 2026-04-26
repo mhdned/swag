@@ -4628,3 +4628,36 @@ type LinkedNode struct {
 		assert.NotContains(t, name, "api.LinkedNode")
 	}
 }
+
+func TestParser_ParseAcceptLanguage(t *testing.T) {
+	t.Parallel()
+
+	expected := `{
+    "swagger": "2.0",
+    "info": {
+        "title": "Test API",
+        "contact": {},
+        "version": "1.0"
+    },
+    "paths": {},
+    "parameters": {
+        "Accept-Language": {
+            "name": "Accept-Language",
+            "in": "header",
+            "description": "Language preference for response",
+            "schema": {
+                "type": "string",
+                "default": "en-US"
+            }
+        }
+    }
+}`
+
+	p := New()
+
+	err := p.ParseAPIMultiSearchDir([]string{"testdata/accept_language"}, "main.go", 0)
+	assert.NoError(t, err)
+
+	b, _ := json.MarshalIndent(p.swagger, "", "    ")
+	assert.JSONEq(t, expected, string(b))
+}

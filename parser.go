@@ -68,6 +68,7 @@ const (
 	xCodeSamplesAttr        = "@x-codesamples"
 	scopeAttrPrefix         = "@scope."
 	stateAttr               = "@state"
+	acceptLanguage          = "@acceptlanguage"
 )
 
 // ParseFlag determine what to parse
@@ -566,10 +567,28 @@ func parseGeneralAPIInfo(parser *Parser, comments []string) error {
 		if len(fields) > 1 {
 			value = fields[1]
 		}
-
+		fmt.Println("OK", strings.ToLower(attribute), acceptLanguage)
 		switch attr := strings.ToLower(attribute); attr {
 		case versionAttr, titleAttr, tosAttr, licNameAttr, licURLAttr, conNameAttr, conURLAttr, conEmailAttr:
 			setSwaggerInfo(parser.swagger, attr, value)
+		case acceptLanguage:
+			if parser.swagger.Parameters == nil {
+				parser.swagger.Parameters = make(map[string]spec.Parameter)
+			}
+			parser.swagger.Parameters["Accept-Language"] = spec.Parameter{
+				ParamProps: spec.ParamProps{
+					Name:        "Accept-Language",
+					In:          "header",
+					Description: "Language preference for response",
+					Required:    false,
+					Schema: &spec.Schema{
+						SchemaProps: spec.SchemaProps{
+							Type:    []string{"string"},
+							Default: value,
+						},
+					},
+				},
+			}
 		case descriptionAttr:
 			if previousAttribute == attribute {
 				parser.swagger.Info.Description = AppendDescription(parser.swagger.Info.Description, value)

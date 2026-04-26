@@ -1,0 +1,20 @@
+{
+    "swagger": "2.0",
+    "info": {
+        "title": "Test API",
+        "contact": {},
+        "version": "1.0"
+    },
+    "paths": {},
+    "parameters": {
+        "Accept-Language": {
+            "description": "Language preference for response",
+            "name": "Accept-Language",
+            "in": "header",
+            "schema": {
+                "type": "string",
+                "default": "en-US"
+            }
+        }
+    }
+}
